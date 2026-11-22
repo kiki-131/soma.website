@@ -1,68 +1,14 @@
-"use client";
-import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import LpStyle from "../components/lp/LpStyle";
+import LpNav from "../components/lp/LpNav";
+import LpFooter from "../components/lp/LpFooter";
+import LpContact from "../components/lp/LpContact";
+import { INK, SUB, PAPER2, VERM } from "../components/lp/lpStyles";
 
-// ── デザイン会議（2026-11-22）の決定事項 ──
-// 紙面（#FAF9F7 / #F2F0EC）が主。暗面（#0D1A24）は「問い合わせ」とフッターだけ。
-// 朱 #B8451F はボタンと「Faireで見る」リンクだけ。見出しの強調色・カード・影・絵文字・英字ラベルは使わない。
-// 見出しは太字の明朝（700以上・スマホ22px以上）、本文はゴシック16px以上。
-// 写真は、内藤さんの2枚と出店事例の商品写真だけ（他社が写る写真・生成に見える写真は使わない）。
-const INK = "#14202A";
-const SUB = "#595959";
-const PAPER = "#FAF9F7";
-const PAPER2 = "#F2F0EC";
-const RULE = "#E4E0D9";
-const DEEP = "#0D1A24";
-const VERM = "#B8451F";
+// デザインの共通定義は app/components/lp/ に集約（Faire / 越境EC / 海外クラファンで共通）。
+// 写真は、内藤さんの仕事風景と出店事例の商品写真、ヒーローの店先だけ（他社が写る写真・生成に見える写真は使わない）。
 
 export default function FairePage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [sending, setSending] = useState(false);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (sending) return;
-    const fd = new FormData(e.currentTarget);
-    const name = (fd.get("name") || "").toString().trim();
-    const company = (fd.get("company") || "").toString().trim();
-    const email = (fd.get("email") || "").toString().trim();
-    const topic = (fd.get("topic") || "").toString().trim();
-    const category = (fd.get("category") || "").toString().trim();
-    const experience = (fd.get("experience") || "").toString().trim();
-    const detail = (fd.get("detail") || "").toString().trim();
-
-    const message = [
-      "【Faire LP からのお問い合わせ】",
-      topic ? `お問い合わせ種別: ${topic}` : null,
-      category ? `商品カテゴリ: ${category}` : null,
-      experience ? `Faireのご経験: ${experience}` : null,
-      "",
-      detail || "（ご相談内容の記入なし）",
-    ].filter((v) => v !== null).join("\n");
-
-    setSending(true);
-    try {
-      const res = await fetch("/api/sendMail", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, message }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.ok === false) {
-        console.error("send failed", json);
-        alert("送信に失敗しました。お手数ですが時間をおいて再度お試しください。");
-        return;
-      }
-      setSubmitted(true);
-    } catch (err) {
-      console.error(err);
-      alert("送信中にエラーが発生しました。通信環境をご確認のうえ再度お試しください。");
-    } finally {
-      setSending(false);
-    }
-  };
-
   // ── 出店事例（Faireショップ）──
   // 画像は public/images/faire-cases/ の正方形の商品写真（Faireの各ショップページの画像。ブランドの了承済み）。
   // 掲載内容は、Faireの各ショップページ（2026-11-20時点）で確認できた範囲のみ。商品名は表記のまま。
@@ -141,91 +87,11 @@ export default function FairePage() {
 
   return (
     <div className="fx">
-      <style>{`
-        .fx { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; color: ${INK}; background: ${PAPER}; font-size: 16px; line-height: 1.9; -webkit-font-smoothing: antialiased; }
-        .fx h1, .fx h2, .fx h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", "BIZ UDPMincho", serif; font-weight: 800; margin: 0; color: ${INK}; text-wrap: balance; }
-        .fx p { margin: 0; }
-        .fx ul { list-style: none; padding: 0; margin: 0; }
-        .fx a { color: inherit; }
-        .fx a:focus-visible, .fx button:focus-visible, .fx summary:focus-visible, .fx input:focus-visible, .fx select:focus-visible, .fx textarea:focus-visible { outline: 2px solid ${VERM}; outline-offset: 3px; }
-        .fx-dark a:focus-visible, .fx-dark button:focus-visible, .fx-dark input:focus-visible, .fx-dark select:focus-visible, .fx-dark textarea:focus-visible { outline-color: #fff; }
-        .fx-wrap { max-width: 1100px; margin: 0 auto; padding: 0 60px; }
-        .fx-sec { padding: 112px 0; border-top: 1px solid ${RULE}; scroll-margin-top: 68px; }
-        .fx-alt { background: ${PAPER2}; }
-        .fx-h2 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.4; margin-bottom: 20px; }
-        .fx-lead { color: ${SUB}; max-width: 640px; margin-bottom: 48px; }
-        .fx-rule { border-top: 1px solid ${RULE}; }
-        .fx-btn { display: inline-flex; align-items: center; justify-content: center; background: ${VERM}; color: #fff !important; padding: 14px 32px; min-height: 48px; border-radius: 2px; border: none; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; font-family: inherit; }
-        .fx-btn:hover { background: #9C3917; }
-        .fx-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px; background: ${PAPER}; border-bottom: 1px solid ${RULE}; }
-        .fx-nav-in { max-width: 1100px; height: 100%; margin: 0 auto; padding: 0 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-        .fx-nav-links { display: flex; align-items: center; gap: 24px; }
-        .fx-nav-links a { font-size: 14px; text-decoration: none; min-height: 0; color: ${INK}; white-space: nowrap; }
-        .fx-nav-links a:hover { text-decoration: underline; text-underline-offset: 6px; }
-        .fx-nav .fx-btn { padding: 8px 20px; min-height: 44px; font-size: 14px; }
-        .fx-hero { padding: 148px 0 96px; }
-        .fx-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 72px; align-items: center; }
-        .fx-hero h1 { font-size: clamp(32px, 4.6vw, 58px); line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 28px; }
-        .fx-case { display: grid; grid-template-columns: 180px 1fr 1.2fr auto; gap: 40px; align-items: center; padding: 32px 0; border-top: 1px solid ${RULE}; text-decoration: none; color: inherit; }
-        .fx-case:last-child { border-bottom: 1px solid ${RULE}; }
-        .fx-case:hover .fx-case-name { text-decoration: underline; text-underline-offset: 6px; }
-        .fx-why { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; }
-        .fx-why .fx-h2 { font-size: clamp(22px, 2.6vw, 32px); }
-        .fx-reasons li { padding: 24px 0; border-top: 1px solid ${RULE}; }
-        .fx-faire-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-        .fx-faire-3 > div { border-top: 1px solid ${INK}; padding-top: 20px; }
-        .fx-svc { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 32px 0; border-top: 1px solid ${RULE}; }
-        .fx-svc:last-child { border-bottom: 1px solid ${RULE}; }
-        .fx-items { display: flex; flex-wrap: wrap; color: ${SUB}; }
-        .fx-items li { display: inline-block; }
-        .fx-items li:not(:last-child)::after { content: "／"; margin: 0 0.6em; }
-        .fx-step { display: grid; grid-template-columns: 56px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid ${RULE}; }
-        .fx-step:last-child { border-bottom: 1px solid ${RULE}; }
-        .fx-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
-        .fx-fit li { padding: 16px 0; border-top: 1px solid ${RULE}; }
-        .fx-faq details { border-top: 1px solid ${RULE}; }
-        .fx-faq details:last-child { border-bottom: 1px solid ${RULE}; }
-        .fx-faq summary { cursor: pointer; list-style: none; padding: 24px 40px 24px 0; font-weight: 700; position: relative; }
-        .fx-faq summary::-webkit-details-marker { display: none; }
-        .fx-faq summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; }
-        .fx-faq details[open] summary::after { content: "−"; }
-        .fx-dark { background: ${DEEP}; color: #fff; }
-        .fx-dark h2 { color: #fff; }
-        .fx-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .fx-input { width: 100%; background: #fff; border: 1px solid #B8C0C6; color: ${INK}; padding: 12px 16px; border-radius: 2px; font-size: 16px; font-family: inherit; min-height: 48px; box-sizing: border-box; }
-        .fx-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-        @media (max-width: 900px) {
-          .fx-nav-links a:not(.fx-btn) { display: none; }
-          .fx-wrap, .fx-nav-in { padding: 0 24px; }
-          .fx-sec { padding: 72px 0; }
-          .fx-hero { padding: 108px 0 64px; }
-          .fx-hero-grid { grid-template-columns: 1fr; gap: 40px; }
-          .fx-case { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
-          .fx-why { grid-template-columns: 1fr; gap: 40px; }
-          .fx-faire-3 { grid-template-columns: 1fr; gap: 28px; }
-          .fx-svc { grid-template-columns: 1fr; gap: 12px; }
-          .fx-fit { grid-template-columns: 1fr; gap: 40px; }
-          .fx-form-row { grid-template-columns: 1fr; }
-        }
-      `}</style>
+      <LpStyle />
 
-      {/* ── NAV ── */}
-      <nav className="fx-nav" aria-label="ページ内メニュー">
-        <div className="fx-nav-in">
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "12px", textDecoration: "none" }}>
-            <Image src="/images/logo.jpg" alt="SOMA" width={36} height={36} style={{ width: "36px", height: "36px" }} />
-            <span style={{ fontSize: "14px", color: SUB }}>× Faire</span>
-          </Link>
-          <div className="fx-nav-links">
-            {navLinks.map(([href, label]) => (
-              <a key={href} href={href}>{label}</a>
-            ))}
-            <a href="#contact" className="fx-btn">無料で相談する</a>
-          </div>
-        </div>
-      </nav>
+      <LpNav links={navLinks} suffix="× Faire" />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* ── HERO ── */}
         <section id="top" className="fx-hero">
           <div className="fx-wrap">
@@ -311,7 +177,7 @@ export default function FairePage() {
             <p className="fx-lead">
               Faireは、世界中のブランドと独立系小売店をつなぐB2B卸売マーケットプレイスです。バイヤーが直接あなたのブランドを発見し、注文が入るまで費用は一切かかりません。展示会に行かずとも、オンライン上で卸取引が完結します。
             </p>
-            <div className="fx-faire-3">
+            <div className="fx-cols-3">
               {faireFacts.map(f => (
                 <div key={f.title}>
                   <h3 style={{ fontSize: "18px", lineHeight: 1.5, marginBottom: "8px" }}>{f.title}</h3>
@@ -346,7 +212,7 @@ export default function FairePage() {
         <section id="process" className="fx-sec" aria-labelledby="process-heading">
           <div className="fx-wrap">
             <h2 id="process-heading" className="fx-h2" style={{ marginBottom: "48px" }}>ご支援の流れ</h2>
-            <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
+            <ol role="list" style={{ listStyle: "none", padding: 0, margin: 0 }}>
               {steps.map((s, i) => (
                 <li key={s.title} className="fx-step">
                   <span aria-hidden="true" style={{ fontFamily: "inherit", fontSize: "28px", fontWeight: 800, lineHeight: 1.3 }}>{i + 1}</span>
@@ -395,81 +261,17 @@ export default function FairePage() {
         </section>
 
         {/* ── 問い合わせ（暗面）── */}
-        <section id="contact" className="fx-sec fx-dark" aria-labelledby="contact-heading" style={{ borderTop: "none" }}>
-          <div className="fx-wrap" style={{ maxWidth: "720px" }}>
-            <h2 id="contact-heading" className="fx-h2">まず、無料相談から始めませんか。</h2>
-            <p style={{ color: "#B8C0C6", marginBottom: "40px" }}>
-              ご状況をお聞かせいただいた上で、Faireが貴社に合うかどうかも含め、正直にアドバイスします。費用・契約の義務は一切ありません。
-            </p>
-
-            {submitted ? (
-              <div role="status" style={{ border: "1px solid #5C6B76", padding: "40px" }}>
-                <p style={{ fontSize: "20px", fontWeight: 700, marginBottom: "8px" }}>送信完了</p>
-                <p style={{ color: "#B8C0C6" }}>2営業日以内にご連絡いたします。</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div className="fx-form-row">
-                  <input className="fx-input" type="text" name="name" placeholder="ご担当者名 *" aria-label="ご担当者名" required autoComplete="name" />
-                  <input className="fx-input" type="text" name="company" placeholder="会社名・ブランド名 *" aria-label="会社名・ブランド名" required autoComplete="organization" />
-                </div>
-                <div className="fx-form-row">
-                  <input className="fx-input" type="email" name="email" placeholder="メールアドレス *" aria-label="メールアドレス" required autoComplete="email" />
-                  <select className="fx-input" name="topic" defaultValue="" aria-label="お問い合わせ種別">
-                    <option value="" disabled>お問い合わせ種別</option>
-                    <option>海外小売店向け卸売販売について相談したい</option>
-                    <option>Faire活用について相談したい</option>
-                    <option>アカウント改善について相談したい</option>
-                    <option>その他</option>
-                  </select>
-                </div>
-                <select className="fx-input" name="category" defaultValue="" aria-label="商品カテゴリ">
-                  <option value="" disabled>商品カテゴリを選択してください</option>
-                  <option>ファッション・アパレル</option>
-                  <option>アクセサリー・ジュエリー</option>
-                  <option>ホームグッズ・インテリア</option>
-                  <option>コスメ・スキンケア</option>
-                  <option>食品・飲料</option>
-                  <option>文具・紙製品</option>
-                  <option>おもちゃ・キッズ</option>
-                  <option>アート・クラフト</option>
-                  <option>その他</option>
-                </select>
-                <select className="fx-input" name="experience" defaultValue="" aria-label="Faireのご経験">
-                  <option value="" disabled>Faireのご経験を教えてください</option>
-                  <option>Faireを知らなかった</option>
-                  <option>知っているが未登録</option>
-                  <option>登録済み・未受注</option>
-                  <option>登録済み・受注経験あり</option>
-                </select>
-                <textarea className="fx-input" name="detail" placeholder="ご相談内容・現状を簡単にお知らせください（任意）" aria-label="ご相談内容" rows={4} style={{ resize: "vertical" }} />
-                <button type="submit" disabled={sending} className="fx-btn" style={{ opacity: sending ? 0.7 : 1, cursor: sending ? "not-allowed" : "pointer", marginTop: "8px" }}>
-                  {sending ? "送信中..." : "無料で相談する"}
-                </button>
-                <p style={{ fontSize: "14px", color: "#B8C0C6" }}>
-                  通常2営業日以内にご返信いたします。情報は厳重に管理し、第三者に提供することはありません。
-                </p>
-              </form>
-            )}
-          </div>
-        </section>
+        <LpContact
+          lead="ご状況をお聞かせいただいた上で、Faireが貴社に合うかどうかも含め、正直にアドバイスします。費用・契約の義務は一切ありません。"
+          source="Faire LP"
+          topics={["海外小売店向け卸売販売について相談したい", "Faire活用について相談したい", "アカウント改善について相談したい", "その他"]}
+          categories={["ファッション・アパレル", "アクセサリー・ジュエリー", "ホームグッズ・インテリア", "コスメ・スキンケア", "食品・飲料", "文具・紙製品", "おもちゃ・キッズ", "アート・クラフト", "その他"]}
+          experienceLabel="Faireのご経験"
+          experiences={["Faireを知らなかった", "知っているが未登録", "登録済み・未受注", "登録済み・受注経験あり"]}
+        />
       </main>
 
-      {/* ── FOOTER ── */}
-      <footer className="fx-dark" style={{ borderTop: "1px solid #1E3341", padding: "48px 0 40px" }}>
-        <div className="fx-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "24px", flexWrap: "wrap" }}>
-          <div>
-            <Link href="/" style={{ fontSize: "20px", fontWeight: 800, color: "#fff", textDecoration: "none", letterSpacing: "0.05em" }}>SOMA</Link>
-            <p style={{ fontSize: "14px", color: "#B8C0C6", marginTop: "8px" }}>海外市場への卸販売開拓を、先頭に立って支援します。</p>
-            <div style={{ display: "flex", gap: "24px", marginTop: "16px" }}>
-              {[["/", "ホーム"], ["/blog", "ブログ"]].map(([href, label]) => (
-                <Link key={href} href={href} style={{ fontSize: "14px", color: "#B8C0C6", minHeight: 0 }}>{label}</Link>
-              ))}
-            </div>
-          </div>
-          <p style={{ fontSize: "13px", color: "#B8C0C6" }}>© {new Date().getFullYear()} SOMA株式会社. All rights reserved.</p>
-        </div>
-      </footer>
+      <LpFooter tagline="海外市場への卸販売開拓を、先頭に立って支援します。" />
     </div>
   );
 }
