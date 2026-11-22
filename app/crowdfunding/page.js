@@ -1,5 +1,6 @@
 import LpStyle from "../components/lp/LpStyle";
 import LpNav from "../components/lp/LpNav";
+import Image from "next/image";
 import LpFooter from "../components/lp/LpFooter";
 import { SUB } from "../components/lp/lpStyles";
 
@@ -14,6 +15,14 @@ export const metadata = {
 // デザインは Faire LP と共通（app/components/lp/）。見出し・本文は SEO のため変更せず、見た目だけを新しい体系に合わせた。
 const navLinks = [["#basics", "基本"], ["#platforms", "4つのプラットフォーム"], ["#compare", "比較"], ["#choose", "選び方"], ["/faire", "Faire卸販売"], ["/cross-border-ec", "越境EC"]];
 const CONTACT_URL = "https://www.soma-jp.net/#contact";
+
+// 海外クラウドファンディングに挑戦した日本の商品の例（案件ページの商品写真。支援額などの数字は載せない）
+const examples = [
+  { src: "/images/crowdfunding/cap.jpg", w: 567, h: 322, alt: "デニム素材のキャップをかぶった男女" },
+  { src: "/images/crowdfunding/pocket.jpg", w: 756, h: 410, alt: "パスポートをバッグのポケットに入れる男性" },
+  { src: "/images/crowdfunding/knife.jpg", w: 795, h: 445, alt: "木の板の上に置かれたユーティリティナイフ" },
+  { src: "/images/crowdfunding/blanket.jpg", w: 737, h: 414, alt: "ふわふわのブランケットにくるまる女性" },
+];
 
 const differences = [
   <>対象市場：日本語圏ではなく、<strong>英語を中心とした世界市場</strong></>,
@@ -97,6 +106,14 @@ export default function CrowdfundingPage() {
               海外クラウドファンディングとは？<br />
               <span style={{ display: "block", marginTop: "12px", fontSize: "clamp(22px, 2.6vw, 30px)", lineHeight: 1.5 }}>日本のものづくりを世界に試せる新しいテストマーケティング</span>
             </h1>
+            <ul role="list" className="fx-photos" aria-label="海外クラウドファンディングに挑戦した日本の商品の例">
+              {examples.map(ex => (
+                <li key={ex.src}>
+                  <Image src={ex.src} alt={ex.alt} width={ex.w} height={ex.h} sizes="(max-width: 900px) 50vw, 200px" priority />
+                </li>
+              ))}
+            </ul>
+            <p style={{ fontSize: "14px", color: SUB, margin: "12px 0 40px" }}>海外クラウドファンディングに挑戦した、日本の商品の例</p>
             <div className="fx-prose">
               <p>
                 海外クラウドファンディング（海外クラファン）とは、<strong>Kickstarter・Indiegogo・zeczec・MyStartr</strong> などの「海外向けクラウドファンディングプラットフォーム」を活用し、世界中のユーザーから先行予約・応援購入を集める仕組みです。

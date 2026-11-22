@@ -131,4 +131,11 @@ html { scroll-padding-top: 76px; }
   .fx-route > li:not(:last-child)::after { content: "↓"; content: "↓" / ""; right: auto; left: 20px; top: auto; bottom: -32px; transform: none; }
   .fx-regions { grid-template-columns: 1fr; gap: 24px; }
 }
+
+.fx-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.fx-photos li { margin: 0; }
+.fx-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: ${PAPER2}; }
+@media (max-width: 900px) {
+  .fx-photos { grid-template-columns: 1fr 1fr; }
+}
 `;
