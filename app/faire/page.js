@@ -240,12 +240,7 @@ export default function FairePage() {
                 </p>
                 <a href="#contact" className="fx-btn">無料で相談する</a>
               </div>
-              <figure style={{ margin: 0 }}>
-                <Image src="/images/naito_front.jpg" alt="SOMA株式会社 代表取締役 内藤 拓馬" width={697} height={766} priority style={{ width: "100%", maxWidth: "400px", height: "auto", display: "block" }} />
-                <figcaption style={{ marginTop: "16px", fontSize: "14px", color: SUB, lineHeight: 1.7 }}>
-                  担当　<strong style={{ color: INK }}>代表取締役　内藤 拓馬</strong>
-                </figcaption>
-              </figure>
+              <Image src="/images/faire_hero.jpg" alt="" width={1200} height={795} priority sizes="(max-width: 900px) 100vw, 420px" style={{ width: "100%", maxWidth: "420px", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "55% 50%", display: "block" }} />
             </div>
           </div>
         </section>
