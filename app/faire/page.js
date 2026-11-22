@@ -54,19 +54,19 @@ export default function FairePage() {
   const faqs = [
     { q: "Faireへの出品に初期費用はかかりますか？", a: "Faire自体への出品・掲載は無料です。売上が発生した際にFaireの手数料が引かれる仕組みです。SOMAの支援サービスは別途ご相談のうえ、プランによって費用が発生します。まずは無料相談でご状況をお聞かせください。" },
     { q: "英語が得意でなくても大丈夫ですか？", a: "はい、問題ありません。SOMAでは英語でのブランドコンテンツ作成・バイヤーとのコミュニケーション文章作成を支援します。バイヤーとの日常的なやりとりについても、テンプレートや翻訳サポートを提供しますので、英語力がなくても安心してご参加いただけます。" },
-    { q: "どんな商品カテゴリが向いていますか？", a: "Faireでは、アパレル・アクセサリー・ホームグッズ・文具・コスメ・食品・おもちゃ・アート等、幅広いカテゴリが活発に取引されています。特に独自性のあるデザインや日本的なストーリーを持つブランドは、米国のセレクトショップバイヤーから高い関心を集める傾向があります。" },
+    { q: "どんな商品カテゴリが向いていますか？", a: "Faireでは、アパレル・アクセサリー・ホームグッズ・文具・コスメ・食品・おもちゃ・アート等、幅広いカテゴリが活発に取引されています。特に独自性のあるデザインや日本的なストーリーを持つブランドは、海外のセレクトショップのバイヤーから関心を集めやすい傾向があります。" },
     { q: "初受注まで、どのくらいの期間がかかりますか？", a: "準備状況やブランドの特性によりますが、SOMAの支援のもとで最短1〜3ヶ月での初受注獲得を目標にしています。ブランドの英語コンテンツやサンプルが準備できているほど、スタートダッシュが早くなります。まずは無料相談でリアルなスケジュールをご確認ください。" },
-    { q: "米国への発送・物流はどうすればよいですか？", a: "日本からの国際発送（DHL・FedEx・EMS等）から始めるケースが多いですが、売上が安定してきたら米国内の3PLウェアハウス（外部倉庫）を活用することで、配送コストと時間を大幅に削減できます。SOMAでは、ブランドの規模に合わせた最適な物流体制の構築をサポートします。" },
+    { q: "海外への発送・物流はどうすればよいですか？", a: "日本からの国際発送（DHL・FedEx・EMS等）から始めるケースが多いですが、売上が安定してきたら現地の3PLウェアハウス（外部倉庫）を活用することで、配送コストと時間を抑えられる場合があります。SOMAでは、ブランドの規模に合わせた最適な物流体制の構築をサポートします。" },
     { q: "すでにFaireアカウントを持っていますが支援を受けられますか？", a: "もちろんです。既存アカウントの診断・改善から入ることも可能です。「アカウントはあるが受注が取れない」「出品はしているがバイヤーからの反応がない」といったご相談も多く承っておりますので、お気軽にご連絡ください。" },
   ];
 
   const services = [
-    { num: "01", icon: "🔧", title: "アカウント設計・立ち上げ", text: "米国バイヤーの購買行動に最適化したプロフィール・商品ページを設計します。", items: ["ブランドストーリーの英語ライティング", "商品写真・説明文の最適化アドバイス", "価格設計・MOQ設定のコンサルティング", "カテゴリ選定・タグ・SEO最適化"] },
+    { num: "01", icon: "🔧", title: "アカウント設計・立ち上げ", text: "海外バイヤーの購買行動に合わせたプロフィール・商品ページを設計します。", items: ["ブランドストーリーの英語ライティング", "商品写真・説明文の最適化アドバイス", "価格設計・MOQ設定のコンサルティング", "カテゴリ選定・タグ・SEO最適化"] },
     { num: "02", icon: "📣", title: "バイヤー開拓・アウトリーチ戦略", text: "ターゲットとなる小売店を絞り込み、効果的なアプローチで初取引を獲得します。", items: ["ターゲット小売店の調査・リストアップ", "Faire Direct（指名招待）機能の活用", "バイヤー向けパーソナライズドメール作成", "見本市・展示会との連携戦略立案"] },
     { num: "03", icon: "📈", title: "売上最大化・継続支援", text: "初受注後も継続的なデータ分析とPDCAで、リピート注文と売上拡大を追求します。", items: ["月次パフォーマンスレポートと改善提案", "プロモーション・セール戦略の立案", "バイヤーとのリレーション構築サポート", "新商品ローンチ戦略のアドバイス"] },
-    { num: "04", icon: "🚢", title: "物流・オペレーション構築", text: "米国への発送方法から倉庫活用まで、運用コストを最小化する物流体制を設計します。", items: ["国際配送パートナーの選定サポート", "米国内3PLウェアハウスの活用提案", "関税・輸入規制に関する基礎情報提供", "発送ルールとFaire要件のすり合わせ"] },
-    { num: "05", icon: "⚖️", title: "規制・契約・法務サポート", text: "米国取引に必要な契約・法務・知財に関する基礎知識を提供し、安全な取引環境を整えます。", items: ["卸取引条件・返品ポリシーの設計", "商標・知財の基礎情報提供", "米国消費者安全規制の基礎情報提供", "専門弁護士・会計士へのリファーラル"] },
-    { num: "06", icon: "🌐", title: "ブランドローカライゼーション", text: "日本発ブランドの魅力を、米国のバイヤーとエンドユーザーに最適な形で伝えます。", items: ["ブランドポジショニングの再設計", "英語コピーライティング・翻訳サービス", "米国市場に向けたSNS戦略提案", "競合他社ベンチマーク分析"] },
+    { num: "04", icon: "🚢", title: "物流・オペレーション構築", text: "海外への発送方法から倉庫活用まで、運用コストを最小化する物流体制を設計します。", items: ["国際配送パートナーの選定サポート", "現地3PLウェアハウスの活用提案", "関税・輸入規制に関する基礎情報提供", "発送ルールとFaire要件のすり合わせ"] },
+    { num: "05", icon: "⚖️", title: "規制・契約・法務サポート", text: "海外取引に必要な契約・法務・知財に関する基礎知識を提供し、安全な取引環境を整えます。", items: ["卸取引条件・返品ポリシーの設計", "商標・知財の基礎情報提供", "各国の消費者安全規制の基礎情報提供", "専門弁護士・会計士へのリファーラル"] },
+    { num: "06", icon: "🌐", title: "ブランドローカライゼーション", text: "日本発ブランドの魅力を、海外のバイヤーとエンドユーザーに伝わる形で届けます。", items: ["ブランドポジショニングの再設計", "英語コピーライティング・翻訳サービス", "海外市場に向けたSNS戦略提案", "競合他社ベンチマーク分析"] },
   ];
 
   const steps = [
@@ -115,8 +115,6 @@ export default function FairePage() {
         .faire-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; padding-top: 68px; position: relative; overflow: hidden; }
         .faire-hero-text { display: flex; flex-direction: column; justify-content: center; padding: 80px 64px 80px 60px; background: #fff; position: relative; z-index: 1; }
         .faire-hero-photo { position: relative; overflow: hidden; background-image: url('/images/faire_hero.jpg'); background-size: cover; background-position: center; min-height: calc(100vh - 68px); }
-        .faire-stats-row { display: flex; gap: 36px; margin-top: 56px; padding-top: 32px; border-top: 1px solid #f0f0f0; }
-        .faire-stats-band { display: grid; grid-template-columns: repeat(4, 1fr); }
         .faire-faire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
         .faire-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .faire-cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -141,11 +139,6 @@ export default function FairePage() {
           .faire-hero { grid-template-columns: 1fr; min-height: auto; }
           .faire-hero-text { padding: 48px 24px 56px; justify-content: flex-start; }
           .faire-hero-photo { display: none; }
-          .faire-stats-row { gap: 20px; margin-top: 36px; padding-top: 24px; flex-wrap: wrap; }
-          .faire-stats-band { grid-template-columns: 1fr 1fr; }
-          .faire-stats-band > div { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.2); padding: 36px 24px; }
-          .faire-stats-band > div:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.2) !important; }
-          .faire-stats-band > div:nth-last-child(-n+2) { border-bottom: none; }
           .faire-faire-grid { grid-template-columns: 1fr; gap: 32px; }
           .faire-services-grid { grid-template-columns: 1fr; }
           .faire-cases-grid { grid-template-columns: 1fr; }
@@ -177,7 +170,7 @@ export default function FairePage() {
           <span style={{ color: "#999", fontSize: "12px", letterSpacing: "0.06em" }}>× Faire</span>
         </Link>
         <div className="faire-nav-links">
-          {[["#about", "Faireとは"], ["#cases", "出店事例"], ["#services", "サービス"], ["#process", "流れ"], ["#faq", "FAQ"], ["/crowdfunding", "海外クラファン"], ["/cross-border-ec", "越境EC"]].map(([href, label]) => (
+          {[["#cases", "出店事例"], ["#why", "なぜSOMA"], ["#about", "Faireとは"], ["#services", "サービス"], ["#faq", "FAQ"], ["/crowdfunding", "海外クラファン"], ["/cross-border-ec", "越境EC"]].map(([href, label]) => (
             <a key={href} href={href} style={{ color: "#555", fontSize: "13px", letterSpacing: "0.06em", textDecoration: "none", transition: "color 0.2s" }}
               onMouseEnter={e => e.target.style.color = "#0066FF"}
               onMouseLeave={e => e.target.style.color = "#555"}
@@ -207,17 +200,17 @@ export default function FairePage() {
         <div className="faire-hero-text">
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "28px" }}>
             <div style={{ width: "28px", height: "2px", background: "#0066FF", borderRadius: "2px" }} />
-            <span style={{ color: "#0066FF", fontSize: "11px", fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase" }}>SOMA × FAIRE — 米国卸販売支援</span>
+            <span style={{ color: "#0066FF", fontSize: "11px", fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase" }}>SOMA × FAIRE — 海外卸販売支援</span>
           </div>
           <h1 style={{
             fontSize: "clamp(40px, 5vw, 72px)", fontWeight: 900, lineHeight: 1.1,
             color: "#1a1a1a", margin: "0 0 24px", letterSpacing: "-0.02em",
           }}>
-            米国の小売市場へ、<br />
-            <span style={{ color: "#0066FF" }}>Faire</span>で<br />最速入口を。
+            問屋を通さず、<br />
+            世界の小売店へ。
           </h1>
           <p style={{ fontSize: "16px", color: "#666", lineHeight: 1.8, marginBottom: "40px", maxWidth: "420px" }}>
-            北米最大の卸取引プラットフォームを活用し、日本ブランドの米国展開を一気通貫でサポートします。
+            日本からのFaire出店を、先頭に立って支援します。立ち上げから小売店への営業まで、ブランドに伴走します。
           </p>
           <div style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
             <a href="#contact" style={{
@@ -229,18 +222,9 @@ export default function FairePage() {
               onMouseEnter={e => { e.target.style.background = "#0052cc"; e.target.style.transform = "translateY(-2px)"; }}
               onMouseLeave={e => { e.target.style.background = "#0066FF"; e.target.style.transform = "translateY(0)"; }}
             >無料相談を予約する</a>
-            <a href="#about" style={{ color: "#0066FF", fontSize: "13px", letterSpacing: "0.08em", textDecoration: "none", display: "flex", alignItems: "center", gap: "6px", minHeight: "auto", fontWeight: 600 }}>Faireについて <span>↓</span></a>
+            <a href="#cases" style={{ color: "#0052CC", fontSize: "13px", letterSpacing: "0.08em", textDecoration: "none", display: "flex", alignItems: "center", gap: "6px", minHeight: "auto", fontWeight: 600 }}>出店事例を見る <span aria-hidden="true">↓</span></a>
           </div>
 
-          {/* Stats */}
-          <div className="faire-stats-row">
-            {[{ num: "700K+", label: "登録小売店数" }, { num: "$12B", label: "年間流通総額" }, { num: "150+", label: "対応国・地域" }].map(s => (
-              <div key={s.num}>
-                <div style={{ fontSize: "28px", fontWeight: 800, color: "#1a1a1a", lineHeight: 1, letterSpacing: "-0.02em" }}>{s.num}</div>
-                <div style={{ fontSize: "11px", color: "#999", marginTop: "4px", letterSpacing: "0.05em" }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* 右：写真（モバイル非表示） */}
@@ -252,80 +236,6 @@ export default function FairePage() {
           }} />
         </div>
       </section>
-
-      {/* ── WHAT IS FAIRE ── */}
-      <section id="about" className="faire-section" style={{ background: "#f8f7f4" }}>
-        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
-            <div style={{ width: "24px", height: "2px", background: "#0066FF", borderRadius: "2px" }} />
-            <span style={{ color: "#0066FF", fontSize: "10px", fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase" }}>What is Faire</span>
-          </div>
-          <h2 style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 800, color: "#1a1a1a", lineHeight: 1.2, marginBottom: "16px" }}>
-            北米 No.1 卸取引<br /><span style={{ color: "#0066FF" }}>プラットフォーム</span>とは
-          </h2>
-          <p style={{ fontSize: "15px", color: "#666", lineHeight: 2, maxWidth: "520px", marginBottom: "64px" }}>
-            Faireは、世界中のブランドと独立系小売店をつなぐB2B卸売マーケットプレイスです。バイヤーが直接あなたのブランドを発見し、注文が入るまで費用は一切かかりません。
-          </p>
-
-          <div className="faire-faire-grid">
-            <div style={{
-              background: "#fff", border: "1px solid #e8e8e8",
-              borderRadius: "20px", padding: "48px 40px", textAlign: "center",
-              boxShadow: "0 4px 32px rgba(0,0,0,0.06)",
-            }}>
-              <div style={{ fontSize: "52px", fontWeight: 800, color: "#1a1a1a", letterSpacing: "-0.03em", marginBottom: "16px" }}>Faire</div>
-              <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.9 }}>
-                ブランド・メーカーと、全米の独立系ブティック・セレクトショップ・専門店を直接つなぐプラットフォーム。<br /><br />
-                展示会に行かずとも、オンライン上で卸取引が完結します。
-              </p>
-              <div style={{
-                display: "inline-block", marginTop: "24px",
-                border: "1px solid rgba(0,102,255,0.25)", borderRadius: "100px",
-                color: "#0066FF", fontSize: "10px", letterSpacing: "0.12em", padding: "8px 20px",
-                background: "rgba(0,102,255,0.05)",
-              }}>NORTH AMERICA'S LEADING B2B MARKETPLACE</div>
-            </div>
-
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "32px" }}>
-              {[
-                { num: "01", title: "初期費用ゼロで始められる", text: "出品・掲載は無料。売上が発生した時だけ手数料が発生するモデルです。低リスクで米国市場に参入できます。" },
-                { num: "02", title: "70万以上の小売店にリーチ", text: "北米を中心に世界150カ国以上の小売バイヤーが登録。あなたのブランドを能動的に探しているバイヤーに届きます。" },
-                { num: "03", title: "返品・代金回収リスクが低い", text: "Faireが代金回収を保証するオプションがあり、未払いリスクを最小化。米国取引特有の回収トラブルを防げます。" },
-              ].map(p => (
-                <li key={p.num} style={{ display: "flex", gap: "20px" }}>
-                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#0066FF", lineHeight: 1, flexShrink: 0, width: "36px" }}>{p.num}</div>
-                  <div>
-                    <div style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a", marginBottom: "8px" }}>{p.title}</div>
-                    <div style={{ fontSize: "13px", color: "#666", lineHeight: 1.9 }}>{p.text}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ── STATS BAND ── */}
-      <div style={{ background: "#0066FF" }}>
-        <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 60px" }}>
-          <div className="faire-stats-band">
-            {[
-              { num: "700K+", label: "世界中の登録小売店数\n（独立系ブティック・専門店）" },
-              { num: "$12B", label: "年間流通総額\n（急速に拡大中）" },
-              { num: "150+", label: "対応国・地域数\n（グローバル展開が可能）" },
-              { num: "80%", label: "リピート注文率\n（継続的な取引関係）" },
-            ].map((s, i) => (
-              <div key={i} style={{
-                padding: "56px 32px", textAlign: "center",
-                borderRight: i < 3 ? "1px solid rgba(255,255,255,0.2)" : "none",
-              }}>
-                <div style={{ fontSize: "clamp(36px, 3.5vw, 56px)", fontWeight: 900, color: "#fff", lineHeight: 1, marginBottom: "12px", letterSpacing: "-0.02em" }}>{s.num}</div>
-                <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.75)", lineHeight: 1.9, whiteSpace: "pre-line" }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
       {/* ── CASES（出店事例）── */}
       <section id="cases" className="faire-section" aria-labelledby="cases-heading" style={{ background: "#f8f7f4" }}>
@@ -373,6 +283,94 @@ export default function FairePage() {
         </div>
       </section>
 
+      {/* ── WHY SOMA（なぜSOMAか）── */}
+      <section id="why" className="faire-section" aria-labelledby="why-heading" style={{ background: "#fff" }}>
+        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+          <div className="faire-faire-grid">
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+                <div style={{ width: "24px", height: "2px", background: "#0066FF", borderRadius: "2px" }} />
+                <span style={{ color: "#0052CC", fontSize: "12px", fontWeight: 700, letterSpacing: "0.2em" }}>なぜSOMAか</span>
+              </div>
+              <h2 id="why-heading" style={{ fontSize: "clamp(24px, 2.7vw, 34px)", fontWeight: 800, color: "#1a1a1a", lineHeight: 1.4, margin: "0 0 24px" }}>
+                日本からのFaire出店は、<br />まだ始まったばかり。<br />私たちは、その先頭にいます。
+              </h2>
+              <p style={{ fontSize: "15px", color: "#555", lineHeight: 2, margin: 0 }}>
+                Faireは、世界の小売店とブランドが直接取引できる卸のプラットフォームです。北米に加えて、欧州やオーストラリアなどにも広がっています。ただ、日本から出店しているブランドは、まだほとんどありません。SOMAは、その出店を先頭で支援している会社として、立ち上げから小売店への営業まで、ブランドに伴走します。
+              </p>
+            </div>
+            <ul role="list" style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "28px" }}>
+              {[
+                { num: "01", title: "問屋を通さないから、自由", text: "卸問屋を介さないので、価格や取引条件、ブランドの見せ方を、自分たちで決められます。" },
+                { num: "02", title: "間に入る人が少ないから、低コスト", text: "中間マージンが乗らない分、従来の卸経由の取引より、コストを抑えやすくなります。" },
+                { num: "03", title: "先に動いた分、つまずきどころを知っている", text: "英語の商品ページ、サンプル、発送、関税。日本のブランドが迷いやすい点を、支援を通じて見てきました。" },
+              ].map(r => (
+                <li key={r.num} style={{ display: "flex", gap: "20px", paddingTop: "20px", borderTop: "1px solid #e8e8e8" }}>
+                  <div style={{ fontSize: "20px", fontWeight: 800, color: "#1a1a1a", lineHeight: 1.4, flexShrink: 0, width: "32px" }}>{r.num}</div>
+                  <div>
+                    <h3 style={{ fontSize: "16px", fontWeight: 700, color: "#1a1a1a", margin: "0 0 8px", lineHeight: 1.5 }}>{r.title}</h3>
+                    <div style={{ fontSize: "13px", color: "#666", lineHeight: 1.9 }}>{r.text}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p style={{ fontSize: "12px", color: "#666", margin: "40px 0 0" }}>※Faireの手数料は、売上に応じて別途かかります。</p>
+        </div>
+      </section>
+
+      {/* ── WHAT IS FAIRE ── */}
+      <section id="about" className="faire-section" style={{ background: "#f8f7f4" }}>
+        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+            <div style={{ width: "24px", height: "2px", background: "#0066FF", borderRadius: "2px" }} />
+            <span style={{ color: "#0066FF", fontSize: "10px", fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase" }}>What is Faire</span>
+          </div>
+          <h2 style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 800, color: "#1a1a1a", lineHeight: 1.2, marginBottom: "16px" }}>
+            世界の小売店とつながる<br />卸取引プラットフォームとは
+          </h2>
+          <p style={{ fontSize: "15px", color: "#666", lineHeight: 2, maxWidth: "520px", marginBottom: "64px" }}>
+            Faireは、世界中のブランドと独立系小売店をつなぐB2B卸売マーケットプレイスです。バイヤーが直接あなたのブランドを発見し、注文が入るまで費用は一切かかりません。
+          </p>
+
+          <div className="faire-faire-grid">
+            <div style={{
+              background: "#fff", border: "1px solid #e8e8e8",
+              borderRadius: "20px", padding: "48px 40px", textAlign: "center",
+              boxShadow: "0 4px 32px rgba(0,0,0,0.06)",
+            }}>
+              <div style={{ fontSize: "52px", fontWeight: 800, color: "#1a1a1a", letterSpacing: "-0.03em", marginBottom: "16px" }}>Faire</div>
+              <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.9 }}>
+                ブランド・メーカーと、世界各地の独立系ブティック・セレクトショップ・専門店を直接つなぐプラットフォーム。<br /><br />
+                展示会に行かずとも、オンライン上で卸取引が完結します。
+              </p>
+              <div style={{
+                display: "inline-block", marginTop: "24px",
+                border: "1px solid rgba(0,102,255,0.25)", borderRadius: "100px",
+                color: "#0066FF", fontSize: "10px", letterSpacing: "0.12em", padding: "8px 20px",
+                background: "rgba(0,102,255,0.05)",
+              }}>約35の市場で展開（2025年8月時点・Faire発表）</div>
+            </div>
+
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "32px" }}>
+              {[
+                { num: "01", title: "初期費用ゼロで始められる", text: "出品・掲載は無料。売上が発生した時だけ手数料が発生するモデルです。低リスクで海外市場に参入できます。" },
+                { num: "02", title: "世界各地の小売店にリーチ", text: "北米に加えて、欧州やオーストラリアなどにも展開。あなたのブランドを探している世界各地の小売店に届きます。" },
+                { num: "03", title: "返品・代金回収リスクが低い", text: "Faireが代金回収を保証するオプションがあり、未払いリスクを抑えられます。海外取引で起きやすい回収トラブルを減らせます。" },
+              ].map(p => (
+                <li key={p.num} style={{ display: "flex", gap: "20px" }}>
+                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#0066FF", lineHeight: 1, flexShrink: 0, width: "36px" }}>{p.num}</div>
+                  <div>
+                    <div style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a", marginBottom: "8px" }}>{p.title}</div>
+                    <div style={{ fontSize: "13px", color: "#666", lineHeight: 1.9 }}>{p.text}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* ── SERVICES ── */}
       <section id="services" className="faire-section" style={{ background: "#fff" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
@@ -384,7 +382,7 @@ export default function FairePage() {
             SOMAの<span style={{ color: "#0066FF" }}>Faire</span><br />卸販売支援サービス
           </h2>
           <p style={{ fontSize: "15px", color: "#666", lineHeight: 2, maxWidth: "520px", marginBottom: "56px" }}>
-            アカウント開設から初受注、そして継続的な売上成長まで。米国市場の経験豊富なプロフェッショナルが、一気通貫でサポートします。
+            アカウント開設から初受注、そして継続的な売上成長まで。海外市場への出店と営業の支援を、一気通貫でサポートします。
           </p>
 
           <div className="faire-services-grid">
@@ -459,8 +457,8 @@ export default function FairePage() {
           </h2>
           <div className="faire-target-grid">
             {[
-              { title: "こんなブランドに最適", items: ["米国の小売店に商品を置きたいが、何から始めればよいかわからない", "展示会（NY NOW・アメリカンメード等）に出展したが、継続的なバイヤー獲得に苦戦している", "英語でのコミュニケーションや交渉に不安がある", "日本でECや国内卸は軌道に乗っており、次のステップとして海外展開を考えている", "ライフスタイル・ファッション・アクセサリー・ホームグッズ・食品・コスメ等を取り扱っている", "独自の世界観・ストーリーを持つブランドで、セレクトショップとの相性が高い"] },
-              { title: "開始前の確認ポイント", items: ["米国への輸出・発送が可能な商品であること（食品・化粧品等は規制確認が必要）", "卸価格での提供が可能な粗利構造があること（目安：上代の40〜50%が卸価格）", "サンプル提供やスモールロットでの初回対応が可能であること", "英語のブランドコミュニケーション素材（写真・概要等）が準備できること", "継続的な輸出・在庫管理体制を整える意志があること", "3〜6ヶ月の中期目線で取り組める体制があること"] },
+              { title: "こんなブランドに最適", items: ["海外の小売店に商品を置きたいが、何から始めればよいかわからない", "展示会（NY NOW・アメリカンメード等）に出展したが、継続的なバイヤー獲得に苦戦している", "英語でのコミュニケーションや交渉に不安がある", "日本でECや国内卸は軌道に乗っており、次のステップとして海外展開を考えている", "ライフスタイル・ファッション・アクセサリー・ホームグッズ・食品・コスメ等を取り扱っている", "独自の世界観・ストーリーを持つブランドで、セレクトショップとの相性が高い"] },
+              { title: "開始前の確認ポイント", items: ["海外への輸出・発送が可能な商品であること（食品・化粧品等は、国ごとの規制確認が必要）", "卸価格での提供が可能な粗利構造があること（目安：上代の40〜50%が卸価格）", "サンプル提供やスモールロットでの初回対応が可能であること", "英語のブランドコミュニケーション素材（写真・概要等）が準備できること", "継続的な輸出・在庫管理体制を整える意志があること", "3〜6ヶ月の中期目線で取り組める体制があること"] },
             ].map(card => (
               <div key={card.title} style={{
                 background: "#f8f7f4", borderRadius: "20px",
@@ -601,9 +599,9 @@ export default function FairePage() {
       }}>
         <div>
           <Link href="/" style={{ fontSize: "20px", fontWeight: 800, color: "white", textDecoration: "none", letterSpacing: "0.05em" }}>SOMA</Link>
-          <div style={{ fontSize: "12px", color: "#666", marginTop: "8px" }}>米国市場への卸販売開拓を、本気で支援します。</div>
+          <div style={{ fontSize: "12px", color: "#666", marginTop: "8px" }}>海外市場への卸販売開拓を、先頭に立って支援します。</div>
           <div style={{ display: "flex", gap: "24px", marginTop: "14px" }}>
-            {[["/ ", "ホーム"], ["/blog", "ブログ"]].map(([href, label]) => (
+            {[["/", "ホーム"], ["/blog", "ブログ"]].map(([href, label]) => (
               <Link key={href} href={href} style={{ fontSize: "12px", color: "#555", textDecoration: "none" }}
                 onMouseEnter={e => e.target.style.color = "white"}
                 onMouseLeave={e => e.target.style.color = "#555"}
@@ -611,7 +609,7 @@ export default function FairePage() {
             ))}
           </div>
         </div>
-        <div style={{ fontSize: "11px", color: "#444", letterSpacing: "0.06em" }}>© 2024 SOMA株式会社. All rights reserved.</div>
+        <div style={{ fontSize: "11px", color: "#444", letterSpacing: "0.06em" }}>© {new Date().getFullYear()} SOMA株式会社. All rights reserved.</div>
       </footer>
     </div>
   );
