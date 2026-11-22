@@ -206,8 +206,8 @@ export default function FairePage() {
             fontSize: "clamp(40px, 5vw, 72px)", fontWeight: 900, lineHeight: 1.1,
             color: "#1a1a1a", margin: "0 0 24px", letterSpacing: "-0.02em",
           }}>
-            問屋を通さず、<br />
-            世界の小売店へ。
+            世界の小売市場へ、<br />
+            <span style={{ color: "#0066FF" }}>Faire</span>で<br />最速入口を。
           </h1>
           <p style={{ fontSize: "16px", color: "#666", lineHeight: 1.8, marginBottom: "40px", maxWidth: "420px" }}>
             日本からのFaire出店を、先頭に立って支援します。立ち上げから小売店への営業まで、ブランドに伴走します。
