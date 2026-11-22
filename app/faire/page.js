@@ -3,6 +3,8 @@ import LpStyle from "../components/lp/LpStyle";
 import LpNav from "../components/lp/LpNav";
 import LpFooter from "../components/lp/LpFooter";
 import LpContact from "../components/lp/LpContact";
+import LpServices from "../components/lp/LpServices";
+import LpFlow from "../components/lp/LpFlow";
 import { INK, SUB, PAPER2, VERM } from "../components/lp/lpStyles";
 
 // デザインの共通定義は app/components/lp/ に集約（Faire / 越境EC / 海外クラファンで共通）。
@@ -46,32 +48,26 @@ export default function FairePage() {
     { title: "先に動いた分、つまずきどころを知っている", text: "英語の商品ページ、サンプル、発送、関税。日本のブランドが迷いやすい点を、支援を通じて見てきました。" },
   ];
 
-  const faireFacts = [
-    { title: "初期費用ゼロで始められる", text: "出品・掲載は無料。売上が発生した時だけ手数料が発生するモデルです。低リスクで海外市場に参入できます。" },
-    { title: "世界各地の小売店にリーチ", text: "北米に加えて、欧州やオーストラリアなどにも展開。あなたのブランドを探している世界各地の小売店に届きます。" },
-    { title: "返品・代金回収リスクが低い", text: "Faireが代金回収を保証するオプションがあり、未払いリスクを抑えられます。海外取引で起きやすい回収トラブルを減らせます。" },
-  ];
-
   const services = [
-    { title: "アカウント設計・立ち上げ", text: "海外バイヤーの購買行動に合わせたプロフィール・商品ページを設計します。", items: ["ブランドストーリーの英語ライティング", "商品写真・説明文の最適化アドバイス", "価格設計・MOQ設定のコンサルティング", "カテゴリ選定・タグ・SEO最適化"] },
-    { title: "バイヤー開拓・アウトリーチ戦略", text: "ターゲットとなる小売店を絞り込み、効果的なアプローチで初取引を獲得します。", items: ["ターゲット小売店の調査・リストアップ", "Faire Direct（指名招待）機能の活用", "バイヤー向けパーソナライズドメール作成", "見本市・展示会との連携戦略立案"] },
-    { title: "売上最大化・継続支援", text: "初受注後も継続的なデータ分析とPDCAで、リピート注文と売上拡大を追求します。", items: ["月次パフォーマンスレポートと改善提案", "プロモーション・セール戦略の立案", "バイヤーとのリレーション構築サポート", "新商品ローンチ戦略のアドバイス"] },
-    { title: "物流・オペレーション構築", text: "海外への発送方法から倉庫活用まで、運用コストを最小化する物流体制を設計します。", items: ["国際配送パートナーの選定サポート", "現地3PLウェアハウスの活用提案", "関税・輸入規制に関する基礎情報提供", "発送ルールとFaire要件のすり合わせ"] },
-    { title: "規制・契約・法務サポート", text: "海外取引に必要な契約・法務・知財に関する基礎知識を提供し、安全な取引環境を整えます。", items: ["卸取引条件・返品ポリシーの設計", "商標・知財の基礎情報提供", "各国の消費者安全規制の基礎情報提供", "専門弁護士・会計士へのリファーラル"] },
-    { title: "ブランドローカライゼーション", text: "日本発ブランドの魅力を、海外のバイヤーとエンドユーザーに伝わる形で届けます。", items: ["ブランドポジショニングの再設計", "英語コピーライティング・翻訳サービス", "海外市場に向けたSNS戦略提案", "競合他社ベンチマーク分析"] },
+    { title: "アカウント設計・立ち上げ", text: "バイヤーに伝わる商品ページを設計します。", items: ["ブランドストーリーの英語ライティング", "商品写真・説明文の最適化アドバイス", "価格設計・MOQ設定のコンサルティング", "カテゴリ選定・タグ・SEO最適化"] },
+    { title: "バイヤー開拓・アウトリーチ戦略", text: "小売店を絞り込み、初取引まで営業します。", items: ["ターゲット小売店の調査・リストアップ", "Faire Direct（指名招待）機能の活用", "バイヤー向けパーソナライズドメール作成", "見本市・展示会との連携戦略立案"] },
+    { title: "売上最大化・継続支援", text: "データを見ながら、リピート注文を増やします。", items: ["月次パフォーマンスレポートと改善提案", "プロモーション・セール戦略の立案", "バイヤーとのリレーション構築サポート", "新商品ローンチ戦略のアドバイス"] },
+    { title: "物流・オペレーション構築", text: "発送から倉庫活用まで、運用コストを抑える体制をつくります。", items: ["国際配送パートナーの選定サポート", "現地3PLウェアハウスの活用提案", "関税・輸入規制に関する基礎情報提供", "発送ルールとFaire要件のすり合わせ"] },
+    { title: "規制・契約・法務サポート", text: "海外取引に必要な契約・法務・知財の基礎を整えます。", items: ["卸取引条件・返品ポリシーの設計", "商標・知財の基礎情報提供", "各国の消費者安全規制の基礎情報提供", "専門弁護士・会計士へのリファーラル"] },
+    { title: "ブランドローカライゼーション", text: "日本発ブランドの魅力を、海外のバイヤーに伝わる形にします。", items: ["ブランドポジショニングの再設計", "英語コピーライティング・翻訳サービス", "海外市場に向けたSNS戦略提案", "競合他社ベンチマーク分析"] },
   ];
 
   const steps = [
-    { title: "無料相談・ヒアリング", text: "ブランドの現状・目標・リソースを丁寧にヒアリング。Faireが最適かを判断します。" },
-    { title: "戦略立案・プラン提案", text: "ターゲット市場・価格設計・出品戦略・物流プランを策定し、ロードマップを提示します。" },
-    { title: "アカウント立ち上げ", text: "Faireアカウントの開設・最適化を実施。英語コンテンツ作成も並行して進めます。" },
-    { title: "バイヤー開拓・初受注", text: "ターゲット小売店へのアウトリーチを展開。初回サンプル提案から受注獲得まで伴走します。" },
-    { title: "継続的な売上拡大", text: "データ分析・改善・新バイヤー開拓を継続。安定した卸収益基盤の構築を目指します。" },
+    { title: "無料相談・ヒアリング", text: "現状を伺い、Faireが合うかを判断します。" },
+    { title: "戦略立案・プラン提案", text: "市場・価格・出品・物流のプランを示します。" },
+    { title: "アカウント立ち上げ", text: "Faireアカウントを開設し、英語コンテンツも並行して整えます。" },
+    { title: "バイヤー開拓・初受注", text: "小売店へ営業し、初受注まで伴走します。" },
+    { title: "継続的な売上拡大", text: "データを見て改善し、新しい小売店を開拓し続けます。" },
   ];
 
   const fit = [
-    { title: "向いているブランド", items: ["海外の小売店に商品を置きたいが、何から始めればよいかわからない", "展示会（NY NOW・アメリカンメード等）に出展したが、継続的なバイヤー獲得に苦戦している", "英語でのコミュニケーションや交渉に不安がある"] },
-    { title: "始める前に確認したいこと", items: ["海外への輸出・発送が可能な商品であること（食品・化粧品等は、国ごとの規制確認が必要）", "卸価格での提供が可能な粗利構造があること（目安：上代の40〜50%が卸価格）", "サンプル提供やスモールロットでの初回対応が可能であること"] },
+    { title: "向いているブランド", items: ["海外の小売店に置きたいが、何から始めればよいかわからない", "展示会に出たが、継続的な取引につながらない", "英語でのやりとりや交渉に不安がある"] },
+    { title: "始める前に確認したいこと", items: ["海外へ輸出・発送できる商品であること（食品・化粧品等は、国ごとの規制確認が必要）", "卸価格で出せる粗利があること（目安：上代の40〜50%が卸価格）", "サンプル提供や、小ロットでの初回対応ができること"] },
   ];
 
   const faqs = [
@@ -115,7 +111,7 @@ export default function FairePage() {
         <section id="cases" className="fx-sec" aria-labelledby="cases-heading">
           <div className="fx-wrap">
             <h2 id="cases-heading" className="fx-h2">Faireで展開中の出店事例</h2>
-            <p className="fx-lead">SOMAがFaireへの出店支援や、小売店への営業をお手伝いしているブランドの、実際のショップです。各ページもあわせてご覧ください。</p>
+            <p className="fx-lead">SOMAが出店支援や営業を支援している、実際のショップです。</p>
             <div>
               {cases.map((c, i) => (
                 <a key={c.name} href={c.url} target="_blank" rel="noopener noreferrer" className="fx-case" aria-labelledby={`case-${i}-name case-${i}-cta`}>
@@ -154,7 +150,7 @@ export default function FairePage() {
                   日本からのFaire出店は、<br />まだ始まったばかり。<br />私たちは、その先頭にいます。
                 </h2>
                 <p style={{ color: SUB, marginBottom: "32px" }}>
-                  Faireは、世界の小売店とブランドが直接取引できる卸のプラットフォームです。北米に加えて、欧州やオーストラリアなどにも広がっています。ただ、日本から出店しているブランドは、まだほとんどありません。SOMAは、その出店を先頭で支援している会社として、立ち上げから小売店への営業まで、ブランドに伴走します。
+                  日本からFaireに出店しているブランドは、まだほとんどありません。SOMAは、立ち上げから小売店への営業まで、伴走します。
                 </p>
                 <ul role="list" className="fx-reasons">
                   {reasons.map(r => (
@@ -170,22 +166,26 @@ export default function FairePage() {
           </div>
         </section>
 
-        {/* ── Faireとは ── */}
+        {/* ── Faireとは（図解）── */}
         <section id="about" className="fx-sec" aria-labelledby="about-heading">
           <div className="fx-wrap">
             <h2 id="about-heading" className="fx-h2">世界の小売店とつながる、卸取引プラットフォーム</h2>
-            <p className="fx-lead">
-              Faireは、世界中のブランドと独立系小売店をつなぐB2B卸売マーケットプレイスです。バイヤーが直接あなたのブランドを発見し、注文が入るまで費用は一切かかりません。展示会に行かずとも、オンライン上で卸取引が完結します。
-            </p>
-            <div className="fx-cols-3">
-              {faireFacts.map(f => (
-                <div key={f.title}>
-                  <h3 style={{ fontSize: "18px", lineHeight: 1.5, marginBottom: "8px" }}>{f.title}</h3>
-                  <p style={{ color: SUB }}>{f.text}</p>
-                </div>
-              ))}
+            <p className="fx-lead">Faireは、世界の小売店とブランドが直接取引できる卸のマーケットプレイスです。注文が入るまで、出品費用はかかりません。</p>
+            <div>
+              <p className="fx-route-label">従来</p>
+              <ol role="list" className="fx-route" aria-label="従来の流れ：ブランド、卸・問屋、小売店の順">
+                <li>ブランド</li>
+                <li className="mid">卸・問屋</li>
+                <li>小売店</li>
+              </ol>
+              <p className="fx-route-label" style={{ marginTop: "32px" }}>Faire</p>
+              <ol role="list" className="fx-route fx-route--new" aria-label="Faireの流れ：ブランド、小売店の順（Faire上で直接取引）">
+                <li>ブランド</li>
+                <li>小売店</li>
+              </ol>
             </div>
-            <p style={{ fontSize: "14px", color: SUB, marginTop: "32px" }}>約35の市場で展開（2025年8月時点・Faire発表）</p>
+            <p style={{ marginTop: "32px" }}>卸・問屋を介さず、Faire上でブランドと小売店が直接取引します。</p>
+            <p style={{ fontSize: "14px", color: SUB, marginTop: "16px" }}>約35の市場で展開（2025年8月時点・Faire発表）</p>
           </div>
         </section>
 
@@ -193,18 +193,8 @@ export default function FairePage() {
         <section id="services" className="fx-sec fx-alt" aria-labelledby="services-heading">
           <div className="fx-wrap">
             <h2 id="services-heading" className="fx-h2">SOMAがやること</h2>
-            <p className="fx-lead">アカウント開設から初受注、そして継続的な売上成長まで。海外市場への出店と営業の支援を、一気通貫でサポートします。</p>
-            <div>
-              {services.map(s => (
-                <div key={s.title} className="fx-svc">
-                  <h3 style={{ fontSize: "20px", lineHeight: 1.5 }}>{s.title}</h3>
-                  <div>
-                    <p style={{ marginBottom: "8px" }}>{s.text}</p>
-                    <ul role="list" className="fx-items">{s.items.map(i => <li key={i}>{i}</li>)}</ul>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="fx-lead">アカウント開設から初受注、継続的な売上成長まで、一気通貫でサポートします。</p>
+            <LpServices services={services} />
           </div>
         </section>
 
@@ -212,17 +202,7 @@ export default function FairePage() {
         <section id="process" className="fx-sec" aria-labelledby="process-heading">
           <div className="fx-wrap">
             <h2 id="process-heading" className="fx-h2" style={{ marginBottom: "48px" }}>ご支援の流れ</h2>
-            <ol role="list" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {steps.map((s, i) => (
-                <li key={s.title} className="fx-step">
-                  <span aria-hidden="true" style={{ fontFamily: "inherit", fontSize: "28px", fontWeight: 800, lineHeight: 1.3 }}>{i + 1}</span>
-                  <div>
-                    <h3 style={{ fontSize: "18px", lineHeight: 1.5, marginBottom: "4px" }}>{s.title}</h3>
-                    <p style={{ color: SUB }}>{s.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <LpFlow steps={steps} />
           </div>
         </section>
 
@@ -262,7 +242,7 @@ export default function FairePage() {
 
         {/* ── 問い合わせ（暗面）── */}
         <LpContact
-          lead="ご状況をお聞かせいただいた上で、Faireが貴社に合うかどうかも含め、正直にアドバイスします。費用・契約の義務は一切ありません。"
+          lead="Faireが合うかも含め、正直にお答えします。相談は無料で、契約の義務もありません。"
           source="Faire LP"
           topics={["海外小売店向け卸売販売について相談したい", "Faire活用について相談したい", "アカウント改善について相談したい", "その他"]}
           categories={["ファッション・アパレル", "アクセサリー・ジュエリー", "ホームグッズ・インテリア", "コスメ・スキンケア", "食品・飲料", "文具・紙製品", "おもちゃ・キッズ", "アート・クラフト", "その他"]}

@@ -128,20 +128,39 @@ export default function CrowdfundingPage() {
           </div>
         </section>
 
-        {/* 4 Platforms */}
+        {/* 4 Platforms（地域の図＋箇条書きは折りたたみ。文章は変更しない） */}
         <section id="platforms" className="fx-sec" aria-labelledby="platforms-heading">
           <div className="fx-wrap">
             <h2 id="platforms-heading" className="fx-h2">代表的な4つの海外クラウドファンディング</h2>
             <p className="fx-lead">ここからは、日本企業が活用しやすい4つのプラットフォームを、簡潔にご紹介します。</p>
+
+            <div className="fx-regions" role="group" aria-label="主に利用される地域ごとのプラットフォーム">
+              <div>
+                <p className="fx-route-label">北米・欧州（世界全体）</p>
+                <p style={{ fontWeight: 700 }}>Kickstarter ／ Indiegogo</p>
+              </div>
+              <div>
+                <p className="fx-route-label">台湾</p>
+                <p style={{ fontWeight: 700 }}>zeczec</p>
+              </div>
+              <div>
+                <p className="fx-route-label">マレーシア・東南アジア</p>
+                <p style={{ fontWeight: 700 }}>MyStartr</p>
+              </div>
+            </div>
+
             <div>
               {platforms.map(p => (
                 <div key={p.name} className="fx-svc">
                   <h3 style={{ fontSize: "20px", lineHeight: 1.5 }}>{p.name}</h3>
                   <div>
-                    <ul role="list" style={{ marginBottom: "12px" }}>
-                      {p.points.map((pt, i) => <li key={i} style={{ padding: "2px 0" }}>{pt}</li>)}
-                    </ul>
                     <p style={{ color: SUB }}>{p.note}</p>
+                    <details className="fx-more">
+                      <summary>特徴を見る（{p.points.length}項目）</summary>
+                      <ul role="list">
+                        {p.points.map((pt, i) => <li key={i} style={{ padding: "2px 0" }}>{pt}</li>)}
+                      </ul>
+                    </details>
                   </div>
                 </div>
               ))}

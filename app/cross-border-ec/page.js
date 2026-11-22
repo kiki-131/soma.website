@@ -2,45 +2,48 @@ import LpStyle from "../components/lp/LpStyle";
 import LpNav from "../components/lp/LpNav";
 import LpFooter from "../components/lp/LpFooter";
 import LpContact from "../components/lp/LpContact";
+import LpServices from "../components/lp/LpServices";
+import LpFlow from "../components/lp/LpFlow";
 import { SUB } from "../components/lp/lpStyles";
 
 // デザインは Faire LP と共通（app/components/lp/）。デザイン会議（2026-11-22）の決定に沿う。
+// 読みやすさ会議の決定：同じことを2回言わない／サービスは見出し＋1文（項目は折りたたみ）／流れ・3つの形は図と表で見せる。
 // 越境ECのページには、いまのところ使える自社の実績・写真の素材がないため、文字と罫線だけで組む（素材ができたら追加する）。
 
 const navLinks = [["#about", "越境ECとは"], ["#forms", "3つの形"], ["#services", "サービス"], ["#faq", "FAQ"], ["/faire", "Faire卸販売"], ["/crowdfunding", "海外クラファン"]];
 
 const points = [
-  { title: "世界の巨大市場へ直接アクセス", text: "国内市場が縮小するなかでも、海外には広大な購買層が広がっています。ECなら地理的な制約なく、世界中の顧客へ商品を届けられます。" },
-  { title: "現地拠点なしで低コストに始められる", text: "現地法人や実店舗を構えずに海外販売をスタート。初期投資を抑えながら、海外市場の手応えを確かめて拡大できます。" },
-  { title: "24時間販売でき、顧客が資産になる", text: "時差に関係なくいつでも購入され、購入データやファンが自社に蓄積。クラファンで得た反応を継続的な売上に変える受け皿になります。" },
+  { title: "世界の巨大市場へ直接アクセス", text: "ECなら、世界中の顧客に商品を直接届けられます。" },
+  { title: "現地拠点なしで低コストに始められる", text: "現地法人や実店舗なしで始められ、初期投資を抑えられます。" },
+  { title: "24時間販売でき、顧客が資産になる", text: "時差を問わず購入され、購入データやファンが自社に蓄積します。" },
 ];
 
 const forms = [
-  { title: "自社EC（Shopify等）", text: "自社ブランドのECサイトを構築・運営。多言語・多通貨に対応でき、顧客データやファンを自社資産として蓄積できます。", fit: "ブランドの世界観を保ちながら、長期的にファンを育てたい" },
-  { title: "マーケットプレイス（Amazon等）", text: "すでに大きな集客のある巨大モールに出品。立ち上げが比較的早く、既存の集客力を借りて販売できます。", fit: "まずは集客のある場所で、早く売上を立てたい" },
-  { title: "各国モール（地域特化）", text: "台湾・東南アジアなど地域に強いモールへ出店。現地の利用習慣や決済に最適化し、特定市場を深掘りできます。", fit: "特定の国・地域で確実に根を張りたい" },
+  { title: "自社EC（Shopify等）", text: "多言語・多通貨に対応でき、顧客データやファンを自社資産にできます。", fit: "ブランドの世界観を保ちながら、長期的にファンを育てたい" },
+  { title: "マーケットプレイス（Amazon等）", text: "大きな集客のある巨大モールに出品。既存の集客力を借りて、早く立ち上げられます。", fit: "まず集客のある場所で、早く売上を立てたい" },
+  { title: "各国モール（地域特化）", text: "台湾・東南アジアなど、地域に強いモールへ出店。現地の習慣や決済に合わせて深掘りできます。", fit: "特定の国・地域で確実に根を張りたい" },
 ];
 
 const services = [
-  { title: "戦略・市場設計", text: "狙う国・販売チャネル・価格を整理し、勝ち筋となるロードマップを描きます。", items: ["ターゲット市場・顧客の選定", "販売チャネル設計（自社EC / モール）", "価格・送料・粗利の設計", "競合・ベンチマーク分析"] },
-  { title: "ECサイト構築", text: "Shopify等を用いた多言語・多通貨対応のECサイトを構築します。", items: ["Shopify等でのストア構築", "多言語・多通貨・海外決済対応", "ブランドに合わせたデザイン", "商品ページ・LPの最適化"] },
-  { title: "海外向け集客・マーケ", text: "現地の検索・SNS・広告に合わせた集客で、継続的なアクセスを生み出します。", items: ["海外SEO・コンテンツ設計", "SNS・インフルエンサー活用", "広告運用（Meta / Google等）", "メール・CRM施策"] },
-  { title: "モール出店支援", text: "Amazonや各国モールへの出店・運用を代行し、集客力のある販路を確保します。", items: ["Amazon等への出店・最適化", "各国モールへの展開", "商品登録・在庫連携", "レビュー・評価対策"] },
-  { title: "運用・物流・CS", text: "受注からカスタマー対応、国際配送まわりの運用設計をサポートします。", items: ["受注・在庫オペレーション設計", "国際配送・3PL倉庫の活用", "返品・問い合わせ対応の設計", "多言語カスタマーサポート"] },
-  { title: "ローカライゼーション", text: "日本ブランドの魅力を、現地の顧客に最適な形で伝わるよう翻訳・編集します。", items: ["英語・多言語コピーライティング", "ブランドストーリーの再設計", "現地文化に合わせた表現調整", "商品写真・ビジュアル監修"] },
+  { title: "戦略・市場設計", text: "狙う国・チャネル・価格を整理し、ロードマップを描きます。", items: ["ターゲット市場・顧客の選定", "販売チャネル設計（自社EC / モール）", "価格・送料・粗利の設計", "競合・ベンチマーク分析"] },
+  { title: "ECサイト構築", text: "多言語・多通貨のECサイトを構築します。", items: ["Shopify等でのストア構築", "多言語・多通貨・海外決済対応", "ブランドに合わせたデザイン", "商品ページ・LPの最適化"] },
+  { title: "海外向け集客・マーケ", text: "現地の検索・SNS・広告で、継続的なアクセスを生み出します。", items: ["海外SEO・コンテンツ設計", "SNS・インフルエンサー活用", "広告運用（Meta / Google等）", "メール・CRM施策"] },
+  { title: "モール出店支援", text: "Amazonや各国モールへの出店・運用を代行します。", items: ["Amazon等への出店・最適化", "各国モールへの展開", "商品登録・在庫連携", "レビュー・評価対策"] },
+  { title: "運用・物流・CS", text: "受注から顧客対応、国際配送まで、運用設計を支えます。", items: ["受注・在庫オペレーション設計", "国際配送・3PL倉庫の活用", "返品・問い合わせ対応の設計", "多言語カスタマーサポート"] },
+  { title: "ローカライゼーション", text: "日本ブランドの魅力が現地の顧客に伝わるよう、翻訳・編集します。", items: ["英語・多言語コピーライティング", "ブランドストーリーの再設計", "現地文化に合わせた表現調整", "商品写真・ビジュアル監修"] },
 ];
 
 const steps = [
-  { title: "無料相談・ヒアリング", text: "ブランドの現状・目標・リソースを丁寧にヒアリングし、越境ECが最適かを判断します。" },
-  { title: "戦略立案・プラン提案", text: "狙う市場・チャネル・価格・集客プランを策定し、ロードマップを提示します。" },
-  { title: "ECサイト構築・準備", text: "ECサイトの構築と多言語コンテンツ作成、物流・決済まわりを並行して整えます。" },
-  { title: "販売開始・集客", text: "ストアを公開し、海外向けの集客を展開。最初の注文獲得まで伴走します。" },
-  { title: "継続的な売上拡大", text: "データ分析・改善・チャネル拡大を継続し、安定した海外売上の基盤を構築します。" },
+  { title: "無料相談・ヒアリング", text: "現状を伺い、越境ECが合うかを判断します。" },
+  { title: "戦略立案・プラン提案", text: "市場・チャネル・価格・集客のプランを示します。" },
+  { title: "ECサイト構築・準備", text: "サイト、多言語コンテンツ、物流・決済を並行して整えます。" },
+  { title: "販売開始・集客", text: "ストアを公開し、最初の注文まで伴走します。" },
+  { title: "継続的な売上拡大", text: "データを見て改善し、チャネルを広げます。" },
 ];
 
 const fit = [
-  { title: "向いているブランド", items: ["海外に商品を売りたいが、ECの始め方がわからない", "海外クラウドファンディングの後、継続的な販路をつくりたい", "国内ECや卸は軌道に乗っており、次は海外展開を考えている"] },
-  { title: "始める前に確認したいこと", items: ["海外への輸出・発送が可能な商品であること（食品・化粧品等は規制確認が必要）", "海外向けの価格・送料を踏まえた粗利構造があること", "ブランドの写真・概要など、基本的な素材が準備できること"] },
+  { title: "向いているブランド", items: ["海外に売りたいが、ECの始め方がわからない", "海外クラファンの後、継続的な販路をつくりたい", "国内ECや卸は軌道に乗り、次は海外を考えている"] },
+  { title: "始める前に確認したいこと", items: ["海外へ輸出・発送できる商品であること（食品・化粧品等は規制確認が必要）", "海外向けの価格・送料を踏まえた粗利があること", "ブランドの写真・概要など、基本的な素材が準備できること"] },
 ];
 
 const faqs = [
@@ -90,7 +93,7 @@ export default function CrossBorderEcPage() {
           <div className="fx-wrap">
             <h2 id="about-heading" className="fx-h2">海外へ「直接」売る、継続的な販路とは</h2>
             <p className="fx-lead">
-              越境ECとは、自社ECサイトやAmazon・各国モールを通じて、日本にいながら海外の顧客へ商品を直接販売する仕組みです。現地法人や実店舗を持たずに、世界中へ「売り続けられる」のが特徴です。展示会や現地出店をせずとも、オンライン上で販売が完結します。
+              越境ECは、自社ECやAmazon・各国モールを通じて、日本にいながら海外の顧客に直接販売する仕組みです。現地法人や実店舗は要りません。
             </p>
             <div className="fx-cols-3">
               {points.map(p => (
@@ -103,20 +106,31 @@ export default function CrossBorderEcPage() {
           </div>
         </section>
 
-        {/* ── 3つの形 ── */}
+        {/* ── 3つの形（表）── */}
         <section id="forms" className="fx-sec" aria-labelledby="forms-heading">
           <div className="fx-wrap">
             <h2 id="forms-heading" className="fx-h2">代表的な3つの形</h2>
-            <p className="fx-lead">越境ECには大きく3つのアプローチがあります。ブランドの状況や狙う市場に合わせて、最適な組み合わせを設計します。</p>
-            <div className="fx-cols-3">
-              {forms.map(f => (
-                <div key={f.title}>
-                  <h3 style={{ fontSize: "18px", lineHeight: 1.5, marginBottom: "8px" }}>{f.title}</h3>
-                  <p style={{ color: SUB, marginBottom: "16px" }}>{f.text}</p>
-                  <p style={{ fontSize: "14px", fontWeight: 700 }}>向いているケース</p>
-                  <p style={{ fontSize: "14px", color: SUB }}>{f.fit}</p>
-                </div>
-              ))}
+            <p className="fx-lead">越境ECには3つの形があります。状況に合わせて組み合わせます。</p>
+            <div className="fx-table-wrap" tabIndex={0} role="region" aria-label="3つの形の比較表（横にスクロールできます）">
+              <table className="fx-table" style={{ minWidth: "640px" }}>
+                <caption className="fx-sr">越境ECの3つの形の比較</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">形</th>
+                    <th scope="col">特徴</th>
+                    <th scope="col">向いているケース</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {forms.map(f => (
+                    <tr key={f.title}>
+                      <th scope="row">{f.title}</th>
+                      <td>{f.text}</td>
+                      <td>{f.fit}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -125,37 +139,17 @@ export default function CrossBorderEcPage() {
         <section id="services" className="fx-sec fx-alt" aria-labelledby="services-heading">
           <div className="fx-wrap">
             <h2 id="services-heading" className="fx-h2">SOMAの越境EC運営支援サービス</h2>
-            <p className="fx-lead">サイトをつくって終わり、ではありません。戦略設計から構築・集客・運用・物流まで、海外販売の実務をまるごと伴走します。</p>
-            <div>
-              {services.map(s => (
-                <div key={s.title} className="fx-svc">
-                  <h3 style={{ fontSize: "20px", lineHeight: 1.5 }}>{s.title}</h3>
-                  <div>
-                    <p style={{ marginBottom: "8px" }}>{s.text}</p>
-                    <ul role="list" className="fx-items">{s.items.map(i => <li key={i}>{i}</li>)}</ul>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="fx-lead">サイトをつくって終わり、ではありません。戦略から構築・集客・運用・物流まで、海外販売の実務に伴走します。</p>
+            <LpServices services={services} />
           </div>
         </section>
 
-        {/* ── ご支援の流れ ── */}
+        {/* ── ご支援の流れ（図）── */}
         <section id="process" className="fx-sec" aria-labelledby="process-heading">
           <div className="fx-wrap">
             <h2 id="process-heading" className="fx-h2">ご支援の流れ</h2>
             <p className="fx-lead">無料相談から販売開始まで、戦略設計と実務を一気通貫で進めます。</p>
-            <ol role="list">
-              {steps.map((s, i) => (
-                <li key={s.title} className="fx-step">
-                  <span aria-hidden="true" style={{ fontSize: "28px", fontWeight: 800, lineHeight: 1.3 }}>{i + 1}</span>
-                  <div>
-                    <h3 style={{ fontSize: "18px", lineHeight: 1.5, marginBottom: "4px" }}>{s.title}</h3>
-                    <p style={{ color: SUB }}>{s.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <LpFlow steps={steps} />
           </div>
         </section>
 
@@ -192,7 +186,7 @@ export default function CrossBorderEcPage() {
         </section>
 
         <LpContact
-          lead="ご状況をお聞かせいただいた上で、越境ECが貴社に合うかどうかも含め、正直にアドバイスします。費用・契約の義務は一切ありません。"
+          lead="越境ECが合うかも含め、正直にお答えします。相談は無料で、契約の義務もありません。"
           source="越境EC LP"
           topics={["越境ECの始め方を相談したい", "自社EC（Shopify等）について相談したい", "Amazon・各国モールについて相談したい", "その他"]}
           categories={["ファッション・アパレル", "アクセサリー・ジュエリー", "ホームグッズ・インテリア", "コスメ・スキンケア", "食品・飲料", "文具・紙製品", "ガジェット・家電", "アート・クラフト", "その他"]}
