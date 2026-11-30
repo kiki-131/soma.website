@@ -159,9 +159,16 @@ export default function AboutUsSection() {
               </div>
             ))}
           </div>
-          <div className="mt-4 bg-[#1a3a5c] rounded-xl px-6 py-3 flex items-center justify-center">
+          <div className="mt-4 bg-[#1a3a5c] rounded-xl px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+            <Image
+              src="/images/dx_nintei_logo_white.png"
+              alt="DX認定ロゴ"
+              width={160}
+              height={32}
+              className="h-8 w-auto"
+            />
             <p className="text-white text-sm font-medium text-center leading-relaxed">
-              経済産業省「DX認定制度」申請済み
+              経済産業省「DX認定制度」認定事業者
             </p>
           </div>
         </motion.div>
