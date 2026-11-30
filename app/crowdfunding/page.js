@@ -102,9 +102,10 @@ export default function CrowdfundingPage() {
         {/* Hero / Intro */}
         <section id="top" className="fx-hero">
           <div className="fx-wrap" style={{ maxWidth: "860px" }}>
-            <h1 style={{ fontSize: "clamp(30px, 4.4vw, 52px)", lineHeight: 1.4, marginBottom: "32px" }}>
-              海外クラウドファンディングとは？<br />
-              <span style={{ display: "block", marginTop: "12px", fontSize: "clamp(22px, 2.6vw, 30px)", lineHeight: 1.5 }}>日本のものづくりを世界に試せる新しいテストマーケティング</span>
+            {/* 単語の途中で改行されないよう、改行してよい位置を fx-nb（折り返さないまとまり）で区切っている */}
+            <h1 style={{ fontSize: "clamp(20px, 6.4vw, 52px)", lineHeight: 1.4, marginBottom: "32px" }}>
+              <span className="fx-nb">海外クラウドファンディング</span><span className="fx-nb">とは？</span><br />
+              <span style={{ display: "block", marginTop: "12px", fontSize: "clamp(20px, 2.6vw, 30px)", lineHeight: 1.5 }}><span className="fx-nb">日本のものづくりを</span><span className="fx-nb">世界に試せる</span><span className="fx-nb">新しいテストマーケティング</span></span>
             </h1>
             <ul role="list" className="fx-photos" aria-label="海外クラウドファンディングに挑戦した日本の商品の例">
               {examples.map(ex => (

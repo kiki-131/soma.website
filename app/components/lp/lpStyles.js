@@ -14,6 +14,7 @@ export const lpCss = `
 .fx { font-family: Arial, Helvetica, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; color: ${INK}; background: ${PAPER}; font-size: 16px; line-height: 1.9; -webkit-font-smoothing: antialiased; }
 .fx h1, .fx h2, .fx h3 { font-family: inherit; font-weight: 700; color: ${INK}; text-wrap: balance; }
 .fx :where(p, h1, h2, h3) { margin: 0; }
+.fx-nb { display: inline-block; }
 .fx ul, .fx ol { list-style: none; padding: 0; margin: 0; }
 .fx a { color: inherit; }
 .fx a:focus-visible, .fx button:focus-visible, .fx summary:focus-visible, .fx input:focus-visible, .fx select:focus-visible, .fx textarea:focus-visible { outline: 2px solid ${VERM}; outline-offset: 3px; }
