@@ -11,8 +11,8 @@ export const DEEP = "#0D1A24";
 export const VERM = "#B8451F";
 
 export const lpCss = `
-.fx { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; color: ${INK}; background: ${PAPER}; font-size: 16px; line-height: 1.9; -webkit-font-smoothing: antialiased; }
-.fx h1, .fx h2, .fx h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", "BIZ UDPMincho", serif; font-weight: 800; color: ${INK}; text-wrap: balance; }
+.fx { font-family: Arial, Helvetica, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; color: ${INK}; background: ${PAPER}; font-size: 16px; line-height: 1.9; -webkit-font-smoothing: antialiased; }
+.fx h1, .fx h2, .fx h3 { font-family: inherit; font-weight: 700; color: ${INK}; text-wrap: balance; }
 .fx :where(p, h1, h2, h3) { margin: 0; }
 .fx ul, .fx ol { list-style: none; padding: 0; margin: 0; }
 .fx a { color: inherit; }
@@ -68,7 +68,7 @@ html { scroll-padding-top: 76px; }
 .fx-faq summary::-webkit-details-marker { display: none; }
 .fx-faq summary::after { content: "+"; content: "+" / ""; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; }
 .fx-faq details[open] summary::after { content: "−"; content: "−" / ""; }
-.fx-price-num { font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif; font-weight: 800; font-size: clamp(88px, 12vw, 150px); line-height: 1; letter-spacing: -0.02em; }
+.fx-price-num { font-family: inherit; font-weight: 700; font-size: clamp(88px, 12vw, 150px); line-height: 1; letter-spacing: -0.02em; }
 .fx-prose p + p { margin-top: 1.2em; }
 .fx-table-wrap { overflow-x: auto; }
 .fx-table { width: 100%; border-collapse: collapse; min-width: 760px; }
